@@ -1,0 +1,203 @@
+/* ============================================================
+   ProductList — grilla de productos
+   Estilo "Opción A — Pulido"
+   Usa los tokens de src/styles/theme.css (claro/oscuro automático)
+   ============================================================ */
+
+/* Contenedor de la vista: centra el título y la grilla */
+section:has(> .productGrid) {
+  width: min(calc(100% - 2rem), 1400px);
+  margin-inline: auto;
+  padding-block: 2.5rem;
+}
+
+section:has(> .productGrid) > h1 {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-title);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Grilla: 5 productos por línea desde 1200 px;
+   en pantallas más chicas baja para que el texto siga legible */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1199px) {
+  .productGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .productGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tarjeta de producto */
+.productGrid > article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Barra de acento que se despliega arriba al pasar el mouse */
+.productGrid > article::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms ease;
+  z-index: 3;
+}
+
+.productGrid > article:hover {
+  transform: translateY(-0.25rem);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+  box-shadow: var(--shadow-card);
+}
+
+.productGrid > article:hover::after {
+  transform: scaleX(1);
+}
+
+/* Imagen */
+.productGrid > article > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-muted);
+  transition: transform 400ms ease;
+}
+
+.productGrid > article:hover > img {
+  transform: scale(1.06);
+}
+
+/* Nombre del producto: 2 líneas como máximo */
+.productGrid > article > h3 {
+  order: 1;
+  margin: 0;
+  padding: 0.75rem 0.875rem 0.25rem;
+  min-height: 2.7em;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Descripción (primer <p>): 2 líneas como máximo */
+.productGrid > article > p:nth-of-type(1) {
+  order: 2;
+  margin: 0;
+  padding: 0 0.875rem;
+  min-height: 3em;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-muted-foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Precio (segundo <p>): destacado en color de acento */
+.productGrid > article > p:nth-of-type(2) {
+  order: 3;
+  margin: 0.625rem 0.875rem 0;
+  font-size: calc(var(--text-body) * 1.1);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+/* Stock (tercer <p>): chip con punto verde */
+.productGrid > article > p:nth-of-type(3) {
+  order: 4;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.375rem 0.875rem 0;
+  padding: 0.1875rem 0.5625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-muted);
+  color: var(--color-muted-foreground);
+  font-size: calc(var(--text-small) * 0.8);
+  font-weight: 500;
+}
+
+.productGrid > article > p:nth-of-type(3)::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background-color: var(--success);
+}
+
+/* Botón: va al final de la tarjeta aunque en el HTML esté arriba */
+.productGrid > article > button {
+  order: 5;
+  margin: auto 0.875rem 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+.productGrid > article > button:hover {
+  filter: brightness(0.93);
+}
+
+.productGrid > article > button:active {
+  transform: scale(0.98);
+}
