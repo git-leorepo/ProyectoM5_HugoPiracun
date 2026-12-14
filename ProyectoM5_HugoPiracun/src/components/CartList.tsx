@@ -1,7 +1,9 @@
 import { useCart } from "../context/cart/useCart"
+import type { cartItem } from "../types/cartItem.types"
+import "../styles/CartList.css"
 
 export function CartList() {
-    const { items, addToCart, removeFromCart, clearCart, decrementQuantity } = useCart();
+    const { items, addToCart, removeFromCart, clearCart, decrementQuantity, totalItems, totalPrice } = useCart();
 
     return (
         <>
@@ -16,8 +18,9 @@ export function CartList() {
                     <>
                         <div>
                             {
-                                items.map((item: any) => (
+                                items.map((item: cartItem) => (
                                     <article key={item.product.id} className="cartItem">
+                                        <img src={item.product.image} alt="" />
                                         <span>
                                             {item.product.name} - Cantidad:{" "}
                                             {item.quantity}
@@ -32,7 +35,7 @@ export function CartList() {
                         </div>
 
                         <article className="cartItem">
-                            <span>Productos en carrito: -- -Total: $--</span>
+                            <span>Productos en carrito {totalItems} Total: ${totalPrice}</span>
                             <button onClick={clearCart}>
                                 🛒 Vaciar carrito
                             </button>

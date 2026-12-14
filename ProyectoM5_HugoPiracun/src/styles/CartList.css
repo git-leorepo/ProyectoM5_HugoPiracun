@@ -1,0 +1,190 @@
+/* ============================================================
+   CartList — carrito de compras
+   Estilo "Opción A — Panel con filas suaves"
+   Solo estilos: no se modifica el JSX ni la lógica.
+   Usa los tokens de src/styles/theme.css (claro/oscuro automático).
+   ============================================================ */
+
+/* La sección del carrito no tiene clase propia, así que se identifica
+   por su contenido:
+   - con productos: tiene un <div> con filas .cartItem
+   - vacía: tiene un <p class="emptyMessage">
+   El "&" de las reglas de adentro equivale a este selector. */
+section:is(:has(> div > .cartItem), :has(> .emptyMessage)) {
+  /* Mismo ancho que la sección de ProductList para que queden alineados */
+  width: min(calc(100% - 2rem), 1400px);
+  margin: 2.5rem auto 0;
+  padding: 1.75rem;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+
+  /* Título: mismos valores que el h1 de ProductList */
+  & > h1 {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-body);
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  /* Contenedor de las filas de producto */
+  & > div {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* Fila de producto: fondo suave, borde y hover en acento */
+  & > div > .cartItem {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: 0.875rem 1rem;
+    background-color: var(--color-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  & > div > .cartItem:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Miniatura del producto: 48 px, siempre cuadrada */
+  & > div > .cartItem > img {
+    flex: 0 0 auto;
+    width: 3rem;
+    height: 3rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  /* Nombre + cantidad: es un solo nodo de texto, se formatea completo */
+  & > div > .cartItem > span {
+    flex: 1 1 12rem;
+    min-width: 0;
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+  }
+
+  /* Grupo de botones ⬆️ ⬇️ Quitar */
+  & > div > .cartItem > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex: 0 0 auto;
+  }
+
+  & > div > .cartItem > div > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  & > div > .cartItem > div > button:hover {
+    border-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 7%, var(--color-background));
+    color: var(--color-accent);
+  }
+
+  /* El tercer botón es "Quitar": se tiñe de peligro */
+  & > div > .cartItem > div > button:last-of-type {
+    border-color: color-mix(in srgb, var(--color-danger) 35%, var(--color-border));
+    color: var(--color-danger);
+  }
+
+  & > div > .cartItem > div > button:last-of-type:hover {
+    border-color: var(--color-danger);
+    background-color: color-mix(in srgb, var(--color-danger) 8%, var(--color-background));
+    color: var(--color-danger);
+  }
+
+  /* Resumen: es hijo directo de la sección, por eso se distingue
+     de las filas de producto sin tocar el JSX */
+  & > .cartItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--color-border);
+  }
+
+  & > .cartItem > span {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-foreground);
+  }
+
+  & > .cartItem > button {
+    padding: 0.7rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+    font-family: inherit;
+    font-size: var(--text-small);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      filter 150ms ease,
+      transform 150ms ease;
+  }
+
+  & > .cartItem > button:hover {
+    filter: brightness(0.93);
+  }
+
+  & > .cartItem > button:active {
+    transform: scale(0.98);
+  }
+
+  /* Estado vacío */
+  & > .emptyMessage {
+    margin: 0;
+    padding: 2rem 1rem;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    font-size: var(--text-small);
+    color: var(--color-muted-foreground);
+  }
+
+  /* Ajustes en pantallas chicas */
+  @media (max-width: 560px) {
+    padding-inline: 1.1rem;
+  }
+}

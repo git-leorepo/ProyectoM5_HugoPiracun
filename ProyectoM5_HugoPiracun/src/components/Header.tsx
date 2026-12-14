@@ -1,6 +1,6 @@
-import { useContext, useEffect, useState } from 'react';
-import { CartContext } from '../context/cart/CartContext';
+import { useEffect, useState } from 'react';
 import { useCart } from '../context/cart/useCart';
+import '../styles/Header.css';
 
 // Tomar valor inicial desde el sistema:
 const getInitialDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;

@@ -1,0 +1,36 @@
+/* ============================================================
+   Header — contador del carrito
+   Solo estilos. El número sigue siendo el mismo nodo de texto
+   que renderiza {totalItems}: no se cambia la lógica ni el JSX.
+   ============================================================ */
+
+/* El wrapper del carrito deja de ser un cuadrado de 20x20 y pasa a ser
+   un chip que crece con el número. El texto queda como ítem flex anónimo. */
+.appHeader span[aria-hidden="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: auto;
+  height: auto;
+  padding: 0.2rem 0.55rem 0.2rem 0.3rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-muted);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* El ícono no se comprime aunque haya 3 cifras */
+.appHeader span[aria-hidden="true"] > svg {
+  flex: 0 0 auto;
+}
+
+/* El puntito ya no hace falta: el número es ahora el indicador visible */
+.appHeader span[aria-hidden="true"] > span:first-of-type {
+  display: none;
+}
