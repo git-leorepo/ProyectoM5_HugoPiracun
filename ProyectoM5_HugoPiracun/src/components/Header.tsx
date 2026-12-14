@@ -1,9 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { CartContext } from '../context/cart/CartContext';
+import { useCart } from '../context/cart/useCart';
 
 // Tomar valor inicial desde el sistema:
 const getInitialDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 export function Header() {
+
+    //Modo dark
     const [isDark, setIsDark] = useState<boolean>(() => {
         const initial = getInitialDark();
         document.documentElement.classList.toggle("dark", initial);
@@ -15,6 +19,12 @@ export function Header() {
     }, [isDark]);
 
     const toggleTheme = () => setIsDark((prev) => !prev);
+
+    //*Accedo al contexto del cartProvider
+    const { totalItems } = useCart();
+
+
+
     return (
         <header className='appHeader'>
             <div className="flex w-full items-center justify-between gap-6">
@@ -39,6 +49,7 @@ export function Header() {
                             <circle cx="17.6" cy="20.2" r="1.2" />
                         </svg>
                         <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-background" />
+                        {totalItems}
                     </span>
                     <button
                         type="button"
