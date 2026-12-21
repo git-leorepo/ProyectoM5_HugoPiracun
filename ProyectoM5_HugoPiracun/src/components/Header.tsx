@@ -1,24 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useTheme } from '../theme/useTheme';
 import { useCart } from '../context/cart/useCart';
 import '../styles/Header.css';
 
-// Tomar valor inicial desde el sistema:
-const getInitialDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
-
 export function Header() {
 
-    //Modo dark
-    const [isDark, setIsDark] = useState<boolean>(() => {
-        const initial = getInitialDark();
-        document.documentElement.classList.toggle("dark", initial);
-        return initial;
-    });
-
-    useEffect(() => {
-        document.documentElement.classList.toggle("dark", isDark);
-    }, [isDark]);
-
-    const toggleTheme = () => setIsDark((prev) => !prev);
+    //Estado traido de theme
+    const { theme, toggleTheme } = useTheme();
+    const isDark = theme === "dark";
 
     //*Accedo al contexto del cartProvider
     const { totalItems } = useCart();

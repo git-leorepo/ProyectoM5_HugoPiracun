@@ -26,7 +26,7 @@ export function CartList() {
                                             {item.quantity}
                                         </span>
                                         <div>
-                                            <button onClick={() => { addToCart(item.product)}}>⬆️</button>
+                                            <button onClick={() => { addToCart(item.product) }}>⬆️</button>
                                             <button onClick={() => { decrementQuantity(item.product.id) }}>⬇️</button>
                                             <button onClick={() => { removeFromCart(item.product.id) }}>Quitar</button>
                                         </div>
