@@ -44,7 +44,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 
     //Memoriza el valor que recibe el context
     const value = useMemo(
-        () => ({
+        () =>({
             
             theme,
             toggleTheme,
