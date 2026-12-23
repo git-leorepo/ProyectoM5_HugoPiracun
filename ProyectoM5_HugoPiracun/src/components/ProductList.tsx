@@ -1,8 +1,9 @@
 import { useCart } from '../context/cart/useCart';
+import { useProducts } from '../context/products/useProducts';
 import '../styles/ProductList.css';
 import type { Product } from '../types/product.types';
 
-const products: Product[] = [
+/* const products: Product[] = [
     {
         id: "1",
         name: "MacBook Air 15\" M3 (16GB / 512GB)",
@@ -30,12 +31,15 @@ const products: Product[] = [
         stock: 6,
         categoryId: "notebooks"
     },
-]
+] */
+
 
 export function ProductList() {
 
     //Llamo al contexto useCart
-    const {addToCart} = useCart();
+    const { addToCart } = useCart();
+    //trae los productos directamente desde firestore
+    const { products } = useProducts();
 
     return (
         <section>
