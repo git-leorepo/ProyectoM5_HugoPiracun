@@ -1,6 +1,6 @@
-import { useTheme } from '../theme/useTheme';
-import { useCart } from '../context/cart/useCart';
-import '../styles/Header.css';
+import { useTheme } from '../../theme/useTheme';
+import { useCart } from '../../context/cart/useCart';
+import '../../styles/Header.css';
 
 export function Header() {
 

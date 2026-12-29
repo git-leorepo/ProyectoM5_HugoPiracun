@@ -117,8 +117,7 @@ section:has(> .productGrid) > h1 {
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--color-foreground);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
+  display: -webkit-box;  
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -132,8 +131,7 @@ section:has(> .productGrid) > h1 {
   font-size: var(--text-small);
   line-height: 1.5;
   color: var(--color-muted-foreground);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
+  display: -webkit-box;  
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

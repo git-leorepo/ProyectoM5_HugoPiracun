@@ -1,7 +1,8 @@
-import { useCart } from '../context/cart/useCart';
-import { useProducts } from '../context/products/useProducts';
-import '../styles/ProductList.css';
-import type { Product } from '../types/product.types';
+import { useProducts } from '../../context/products/useProducts';
+import { ProductCard } from './ProductCard';
+import '../../styles/ProductList.css';
+import '../../styles/ProductCard.css';
+//import type { Product } from '../types/product.types';
 
 /* const products: Product[] = [
     {
@@ -36,34 +37,29 @@ import type { Product } from '../types/product.types';
 
 export function ProductList() {
 
-    //Llamo al contexto useCart
-    const { addToCart } = useCart();
     //trae los productos directamente desde firestore
-    const { products } = useProducts();
+    const { products, isLoading, error } = useProducts();
+
+    if (error) {
+        return <p>{error}</p>;
+    }
 
     return (
-        <section>
-            <h1>Nuestros Productos</h1>
-            <div className="productGrid">
-                {products.map((product) => (
-                    <article key={product.id}>
-                        <img
-                            src={product.image}
-                            alt={product.name}
-                            width="200"
-                            loading="lazy"
-                        />
-                        <button onClick={() => addToCart(product)}>
-                            Agregar al carrito
-                        </button>
-                        <h3>{product.name}</h3>
-                        <p>{product.description}</p>
-                        <p>Precio: ${product.price}</p>
-                        <p>Stock: {product.stock}</p>
-                    </article>
-                )
-                )}
-            </div>
-        </section>
-    )
+        <>
+            <section>
+                <h1 className="productListTitle">Nuestros Productos</h1>
+                {isLoading ? (
+                    //Estado cargando
+                    <p>Cargando productos...</p>
+                ) : products.length === 0 ? (
+                    //Estado vacio
+                    <p>No hay productos</p>
+                ) : (
+                        <div className='productGrid'>
+                            {products.map((product)=>(<ProductCard key={product.id} product={product}></ProductCard>))}
+                        </div>
+                    )}                
+            </section>
+        </>
+    );
 }

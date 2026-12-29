@@ -10,8 +10,13 @@ import {
 import { db } from "../config/firebase";
 import type { Product } from "../types/product.types";
 
+
 //Obtener todos los productos:
 export const getProducts = async (): Promise<Product[]> =>{
+
+    //Simular un error para que no carguen productos desde firestore
+    //throw new Error ("Error al cargar productos desde firestore");
+
     const snapshot = await getDocs(collection(db, "products"));
     //la captura de los productos que estan en la BD
     return snapshot.docs.map((doc) =>{

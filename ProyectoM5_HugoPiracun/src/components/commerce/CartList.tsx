@@ -1,6 +1,6 @@
-import { useCart } from "../context/cart/useCart"
-import type { cartItem } from "../types/cartItem.types"
-import "../styles/CartList.css"
+import { useCart } from "../../context/cart/useCart"
+import type { cartItem } from "../../types/cartItem.types"
+import "../../styles/CartList.css"
 
 export function CartList() {
     const { items, addToCart, removeFromCart, clearCart, decrementQuantity, totalItems, totalPrice } = useCart();
@@ -8,7 +8,7 @@ export function CartList() {
     return (
         <>
             <section>
-                <h1>🛒 Carrito de compras</h1>
+                <h1>Carrito de compras</h1>
 
                 {items.length === 0 ? (
                     <p className="emptyMessage">

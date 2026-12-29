@@ -10,8 +10,7 @@ export const AppProviders = ({ children }: { children: React.ReactNode }) => {
                 <ProductsProvider>
                     <CartProvider>{children}</CartProvider>
                 </ProductsProvider>
-            </ThemeProvider>
-            
+            </ThemeProvider>            
         </BrowserRouter>
     )
 }
