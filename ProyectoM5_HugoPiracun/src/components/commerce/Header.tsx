@@ -1,6 +1,7 @@
 import { useTheme } from '../../theme/useTheme';
 import { useCart } from '../../context/cart/useCart';
 import '../../styles/Header.css';
+import { NavLink } from 'react-router-dom';
 
 export function Header() {
 
@@ -15,12 +16,37 @@ export function Header() {
 
     return (
         <header className='appHeader'>
-            <div className="flex w-full items-center justify-between gap-6">
+            <div className="flex w-full items-center gap-6">
+
+                {/* Logo y nombre */}
                 <div className="flex items-center gap-2.5">
                     <img className="h-10 w-10" src="/logo.svg" alt="Commerce" />
                     <p className="m-0 text-[1.15rem] font-extrabold tracking-[-0.03em] text-foreground">Barato.com</p>
                 </div>
 
+                {/* Secciones Home, Productos y Carrito */}
+                {/* Secciones Home, Productos y Carrito */}
+                <nav className="appHeader__nav ml-auto" aria-label="Navegación principal">
+                    <ul className="appHeader__navList">
+                        <li>
+                            <NavLink to="/" end className={({ isActive }) => `appHeader__navLink ${isActive ? "is-active" : ""}`}>
+                                Home
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/products" className={({ isActive }) => `appHeader__navLink ${isActive ? "is-active" : ""}`}>
+                                Productos
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/cart" className={({ isActive }) => `appHeader__navLink ${isActive ? "is-active" : ""}`}>
+                                Carrito
+                            </NavLink>
+                        </li>
+                    </ul>
+                </nav>
+
+                {/* Carrito y total items */}
                 <div className="flex items-center gap-2.5">
                     <span className="relative inline-flex h-5 w-5 items-center justify-center" aria-hidden="true">
                         <svg
@@ -39,6 +65,7 @@ export function Header() {
                         <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-background" />
                         {totalItems}
                     </span>
+
                     <button
                         type="button"
                         className="inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-muted"

@@ -34,3 +34,33 @@
 .appHeader span[aria-hidden="true"] > span:first-of-type {
   display: none;
 }
+
+
+/* ============================================================
+   Header — navegación principal
+   ============================================================ */
+.appHeader__navList {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appHeader__navLink {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-muted-foreground);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.appHeader__navLink:hover {
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+
+.appHeader__navLink.is-active {
+  color: var(--color-foreground);
+}
